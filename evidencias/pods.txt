@@ -1,0 +1,3 @@
+NAME                              READY   STATUS    RESTARTS   AGE     IP           NODE       NOMINATED NODE   READINESS GATES
+panamalogistica-c649dc8bb-8jftx   1/1     Running   0          2m58s   10.244.0.8   minikube   <none>           <none>
+panamalogistica-c649dc8bb-d52vf   1/1     Running   0          3m9s    10.244.0.7   minikube   <none>           <none>

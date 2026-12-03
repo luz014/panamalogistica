@@ -1,0 +1,2 @@
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES               SELECTOR
+panamalogistica   2/2     2            2           89m   api          panamalogistica:v1   app=panamalogistica

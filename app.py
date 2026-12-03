@@ -2,13 +2,20 @@ from flask import Flask, jsonify
 
 app = Flask(__name__)
 
+
 @app.get("/")
 def inicio():
-    return jsonify(empresa="PanamaLogistica", estado="activo")
+    return jsonify(
+        empresa="PanamaLogistica",
+        estado="activo",
+        version="2.0"
+    )
+
 
 @app.get("/health")
 def health():
     return jsonify(status="ok"), 200
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8080)
