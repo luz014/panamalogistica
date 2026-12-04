@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: panamalogistica
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: panamalogistica
+  template:
+    metadata:
+      labels:
+        app: panamalogistica
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/luz014/panamalogistica@sha256:dca1ffa789104668129f8dbbe84b2191c4321c699f8fc9d33dfa39e55a915d01
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10

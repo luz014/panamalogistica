@@ -1,0 +1,2 @@
+NAME                    ADDRESSTYPE   PORTS   ENDPOINTS               AGE
+panamalogistica-txcgl   IPv4          8080    10.244.0.5,10.244.0.6   2d

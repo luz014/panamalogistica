@@ -1,0 +1,3 @@
+NAME                               READY   STATUS    RESTARTS   AGE     IP           NODE       NOMINATED NODE   READINESS GATES
+panamalogistica-575ff6b5f8-ht7z6   1/1     Running   0          7m52s   10.244.0.5   minikube   <none>           <none>
+panamalogistica-575ff6b5f8-hzmrr   1/1     Running   0          7m38s   10.244.0.6   minikube   <none>           <none>

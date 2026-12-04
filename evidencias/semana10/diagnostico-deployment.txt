@@ -1,0 +1,37 @@
+Name:                   panamalogistica
+Namespace:              default
+CreationTimestamp:      Tue, 01 Dec 2026 20:19:28 -0500
+Labels:                 <none>
+Annotations:            deployment.kubernetes.io/revision: 4
+Selector:               app=panamalogistica
+Replicas:               2 desired | 2 updated | 2 total | 2 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:  app=panamalogistica
+  Containers:
+   api:
+    Image:         ghcr.io/luz014/panamalogistica@sha256:dca1ffa789104668129f8dbbe84b2191c4321c699f8fc9d33dfa39e55a915d01
+    Port:          8080/TCP
+    Host Port:     0/TCP
+    Readiness:     http-get http://:8080/health delay=5s timeout=1s period=10s successThreshold=1 failureThreshold=3
+    Environment:   <none>
+    Mounts:        <none>
+  Volumes:         <none>
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  panamalogistica-c649dc8bb (0/0 replicas created), panamalogistica-5694d78795 (0/0 replicas created)
+NewReplicaSet:   panamalogistica-575ff6b5f8 (2/2 replicas created)
+Events:
+  Type    Reason             Age   From                   Message
+  ----    ------             ----  ----                   -------
+  Normal  ScalingReplicaSet  16m   deployment-controller  Scaled up replica set panamalogistica-575ff6b5f8 from 0 to 1
+  Normal  ScalingReplicaSet  16m   deployment-controller  Scaled down replica set panamalogistica-c649dc8bb from 2 to 1
+  Normal  ScalingReplicaSet  16m   deployment-controller  Scaled up replica set panamalogistica-575ff6b5f8 from 1 to 2
+  Normal  ScalingReplicaSet  16m   deployment-controller  Scaled down replica set panamalogistica-c649dc8bb from 1 to 0

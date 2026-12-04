@@ -1,0 +1,2 @@
+NAME              TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+panamalogistica   ClusterIP   10.110.71.212   <none>        80/TCP    2d    app=panamalogistica

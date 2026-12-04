@@ -1,0 +1,2 @@
+NAME              ENDPOINTS                         AGE
+panamalogistica   10.244.0.5:8080,10.244.0.6:8080   2d
