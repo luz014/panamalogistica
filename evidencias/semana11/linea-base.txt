@@ -1,0 +1,9 @@
+Fecha: 2026-12-03T20:50:22-05:00
+Commit: f852dce5c30194f359a1cfca5f24dd148d67771b
+Namespace: default
+Contexto: minikube
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                                                                   SELECTOR
+panamalogistica   2/2     2            2           2d    api          ghcr.io/luz014/panamalogistica@sha256:dca1ffa789104668129f8dbbe84b2191c4321c699f8fc9d33dfa39e55a915d01   app=panamalogistica
+NAME                               READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+panamalogistica-575ff6b5f8-ht7z6   1/1     Running   0          29m   10.244.0.5   minikube   <none>           <none>
+panamalogistica-575ff6b5f8-hzmrr   1/1     Running   0          29m   10.244.0.6   minikube   <none>           <none>

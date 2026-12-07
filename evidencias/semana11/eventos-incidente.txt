@@ -1,0 +1,33 @@
+LAST SEEN   TYPE      REASON                    OBJECT                                  MESSAGE
+2d23h       Normal    Scheduled                 pod/panamalogistica-575ff6b5f8-lgwnr    Successfully assigned default/panamalogistica-575ff6b5f8-lgwnr to minikube
+2d23h       Normal    ScalingReplicaSet         deployment/panamalogistica              Scaled up replica set panamalogistica-575ff6b5f8 from 2 to 3
+2d23h       Normal    SuccessfulCreate          replicaset/panamalogistica-575ff6b5f8   Created pod: panamalogistica-575ff6b5f8-lgwnr
+2d23h       Normal    Started                   pod/panamalogistica-575ff6b5f8-lgwnr    Container started
+2d23h       Normal    Created                   pod/panamalogistica-575ff6b5f8-lgwnr    Container created
+2d23h       Normal    Pulled                    pod/panamalogistica-575ff6b5f8-lgwnr    Container image "ghcr.io/luz014/panamalogistica@sha256:dca1ffa789104668129f8dbbe84b2191c4321c699f8fc9d33dfa39e55a915d01" already present on machine and can be accessed by the pod
+2d22h       Normal    Scheduled                 pod/panamalogistica-575ff6b5f8-4gszl    Successfully assigned default/panamalogistica-575ff6b5f8-4gszl to minikube
+2d22h       Normal    SuccessfulCreate          replicaset/panamalogistica-575ff6b5f8   Created pod: panamalogistica-575ff6b5f8-4gszl
+2d22h       Normal    Pulled                    pod/panamalogistica-575ff6b5f8-4gszl    Container image "ghcr.io/luz014/panamalogistica@sha256:dca1ffa789104668129f8dbbe84b2191c4321c699f8fc9d33dfa39e55a915d01" already present on machine and can be accessed by the pod
+2d22h       Normal    Created                   pod/panamalogistica-575ff6b5f8-4gszl    Container created
+2d22h       Normal    Started                   pod/panamalogistica-575ff6b5f8-4gszl    Container started
+2d22h       Normal    Killing                   pod/panamalogistica-575ff6b5f8-lgwnr    Stopping container api
+2m47s       Normal    RegisteredNode            node/minikube                           Node minikube event: Registered Node minikube in Controller
+2m47s       Normal    Starting                  node/minikube
+2m48s       Normal    Started                   pod/panamalogistica-575ff6b5f8-ht7z6    Container started
+2m48s       Normal    Started                   pod/panamalogistica-575ff6b5f8-hzmrr    Container started
+2m49s       Normal    SandboxChanged            pod/panamalogistica-575ff6b5f8-ht7z6    Pod sandbox changed, it will be killed and re-created.
+2m48s       Normal    Pulled                    pod/panamalogistica-575ff6b5f8-ht7z6    Container image "ghcr.io/luz014/panamalogistica@sha256:dca1ffa789104668129f8dbbe84b2191c4321c699f8fc9d33dfa39e55a915d01" already present on machine and can be accessed by the pod
+2m48s       Normal    Created                   pod/panamalogistica-575ff6b5f8-ht7z6    Container created
+2m48s       Normal    Created                   pod/panamalogistica-575ff6b5f8-4gszl    Container created
+2m49s       Normal    SandboxChanged            pod/panamalogistica-575ff6b5f8-hzmrr    Pod sandbox changed, it will be killed and re-created.
+2m48s       Normal    Pulled                    pod/panamalogistica-575ff6b5f8-hzmrr    Container image "ghcr.io/luz014/panamalogistica@sha256:dca1ffa789104668129f8dbbe84b2191c4321c699f8fc9d33dfa39e55a915d01" already present on machine and can be accessed by the pod
+2m48s       Normal    Created                   pod/panamalogistica-575ff6b5f8-hzmrr    Container created
+2m48s       Normal    Started                   pod/panamalogistica-575ff6b5f8-4gszl    Container started
+2m48s       Normal    Pulled                    pod/panamalogistica-575ff6b5f8-4gszl    Container image "ghcr.io/luz014/panamalogistica@sha256:dca1ffa789104668129f8dbbe84b2191c4321c699f8fc9d33dfa39e55a915d01" already present on machine and can be accessed by the pod
+2m51s       Warning   Rebooted                  node/minikube                           Node minikube has been rebooted, boot id: 0a6b5009-f9a0-42a2-8e16-383e311c0101
+2m54s       Normal    NodeAllocatableEnforced   node/minikube                           Updated Node Allocatable limit across pods
+2m54s       Normal    NodeHasSufficientPID      node/minikube                           Node minikube status is now: NodeHasSufficientPID
+2m49s       Normal    SandboxChanged            pod/panamalogistica-575ff6b5f8-4gszl    Pod sandbox changed, it will be killed and re-created.
+2m54s       Normal    NodeHasNoDiskPressure     node/minikube                           Node minikube status is now: NodeHasNoDiskPressure
+2m54s       Normal    Starting                  node/minikube                           Starting kubelet.
+2m54s       Normal    NodeHasSufficientMemory   node/minikube                           Node minikube status is now: NodeHasSufficientMemory

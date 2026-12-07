@@ -1,0 +1,21 @@
+=== INCIDENTE CONTROLADO: 2026-12-03 ===
+Pod eliminado: panamalogistica-575ff6b5f8-lgwnr
+Hora de eliminación: 2026-12-03T21:12:41-05:00
+Pod reemplazado: panamalogistica-575ff6b5f8-4gszl
+Resultado: el Pod reemplazante ya aparecía Running y Ready en la primera observación del seguimiento.
+Hora de observación final registrada: 2026-12-03T21:19:53-05:00
+Deployment al finalizar: 3/3 réplicas disponibles.
+Nota: no se registró el instante exacto en que el Pod reemplazante alcanzó Ready.
+
+=== VERIFICACIÓN POSTERIOR: 2026-12-06 ===
+La laptop permaneció apagada durante tres días.
+Se inició nuevamente Minikube y se verificó la disponibilidad del clúster.
+La aplicación respondió correctamente en / y /health.
+Se restauró el Deployment a 2 réplicas.
+
+=== ESTADO VERIFICADO EL 2026-12-06T20:22:32-05:00 ===
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+panamalogistica   2/2     2            2           5d
+NAME                               READY   STATUS    RESTARTS      AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+panamalogistica-575ff6b5f8-ht7z6   1/1     Running   1 (16m ago)   3d    10.244.0.4   minikube   <none>           <none>
+panamalogistica-575ff6b5f8-hzmrr   1/1     Running   1 (16m ago)   3d    10.244.0.3   minikube   <none>           <none>

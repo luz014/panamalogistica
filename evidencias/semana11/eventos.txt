@@ -1,0 +1,26 @@
+LAST SEEN   TYPE     REASON              OBJECT                                  MESSAGE
+17m         Normal   Scheduled           pod/panamalogistica-575ff6b5f8-lgwnr    Successfully assigned default/panamalogistica-575ff6b5f8-lgwnr to minikube
+50m         Normal   Scheduled           pod/panamalogistica-575ff6b5f8-ht7z6    Successfully assigned default/panamalogistica-575ff6b5f8-ht7z6 to minikube
+49m         Normal   Scheduled           pod/panamalogistica-575ff6b5f8-hzmrr    Successfully assigned default/panamalogistica-575ff6b5f8-hzmrr to minikube
+50m         Normal   SuccessfulCreate    replicaset/panamalogistica-575ff6b5f8   Created pod: panamalogistica-575ff6b5f8-ht7z6
+50m         Normal   ScalingReplicaSet   deployment/panamalogistica              Scaled up replica set panamalogistica-575ff6b5f8 from 0 to 1
+50m         Normal   Pulling             pod/panamalogistica-575ff6b5f8-ht7z6    Pulling image "ghcr.io/luz014/panamalogistica@sha256:dca1ffa789104668129f8dbbe84b2191c4321c699f8fc9d33dfa39e55a915d01"
+49m         Normal   Started             pod/panamalogistica-575ff6b5f8-ht7z6    Container started
+49m         Normal   Created             pod/panamalogistica-575ff6b5f8-ht7z6    Container created
+49m         Normal   Pulled              pod/panamalogistica-575ff6b5f8-ht7z6    Successfully pulled image "ghcr.io/luz014/panamalogistica@sha256:dca1ffa789104668129f8dbbe84b2191c4321c699f8fc9d33dfa39e55a915d01" in 3.27s (3.27s including waiting). Image size: 51356563 bytes.
+49m         Normal   Killing             pod/panamalogistica-c649dc8bb-8jftx     Stopping container api
+49m         Normal   ScalingReplicaSet   deployment/panamalogistica              Scaled down replica set panamalogistica-c649dc8bb from 2 to 1
+49m         Normal   SuccessfulCreate    replicaset/panamalogistica-575ff6b5f8   Created pod: panamalogistica-575ff6b5f8-hzmrr
+49m         Normal   SuccessfulDelete    replicaset/panamalogistica-c649dc8bb    Deleted pod: panamalogistica-c649dc8bb-8jftx
+49m         Normal   ScalingReplicaSet   deployment/panamalogistica              Scaled up replica set panamalogistica-575ff6b5f8 from 1 to 2
+49m         Normal   Pulled              pod/panamalogistica-575ff6b5f8-hzmrr    Container image "ghcr.io/luz014/panamalogistica@sha256:dca1ffa789104668129f8dbbe84b2191c4321c699f8fc9d33dfa39e55a915d01" already present on machine and can be accessed by the pod
+49m         Normal   Started             pod/panamalogistica-575ff6b5f8-hzmrr    Container started
+49m         Normal   Created             pod/panamalogistica-575ff6b5f8-hzmrr    Container created
+49m         Normal   Killing             pod/panamalogistica-c649dc8bb-d52vf     Stopping container api
+49m         Normal   SuccessfulDelete    replicaset/panamalogistica-c649dc8bb    Deleted pod: panamalogistica-c649dc8bb-d52vf
+49m         Normal   ScalingReplicaSet   deployment/panamalogistica              Scaled down replica set panamalogistica-c649dc8bb from 1 to 0
+17m         Normal   SuccessfulCreate    replicaset/panamalogistica-575ff6b5f8   Created pod: panamalogistica-575ff6b5f8-lgwnr
+17m         Normal   Pulled              pod/panamalogistica-575ff6b5f8-lgwnr    Container image "ghcr.io/luz014/panamalogistica@sha256:dca1ffa789104668129f8dbbe84b2191c4321c699f8fc9d33dfa39e55a915d01" already present on machine and can be accessed by the pod
+17m         Normal   ScalingReplicaSet   deployment/panamalogistica              Scaled up replica set panamalogistica-575ff6b5f8 from 2 to 3
+17m         Normal   Started             pod/panamalogistica-575ff6b5f8-lgwnr    Container started
+17m         Normal   Created             pod/panamalogistica-575ff6b5f8-lgwnr    Container created

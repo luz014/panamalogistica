@@ -1,0 +1,13 @@
+=== MOMENTO 1 ===
+Fecha: 2026-12-03T21:10:24-05:00
+NAME                               READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+panamalogistica-575ff6b5f8-ht7z6   1/1     Running   0          49m   10.244.0.5   minikube   <none>           <none>
+panamalogistica-575ff6b5f8-hzmrr   1/1     Running   0          49m   10.244.0.6   minikube   <none>           <none>
+panamalogistica-575ff6b5f8-lgwnr   1/1     Running   0          16m   10.244.0.7   minikube   <none>           <none>
+
+=== MOMENTO 2 ===
+Fecha: 2026-12-03T21:11:00-05:00
+NAME                               READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+panamalogistica-575ff6b5f8-ht7z6   1/1     Running   0          49m   10.244.0.5   minikube   <none>           <none>
+panamalogistica-575ff6b5f8-hzmrr   1/1     Running   0          49m   10.244.0.6   minikube   <none>           <none>
+panamalogistica-575ff6b5f8-lgwnr   1/1     Running   0          17m   10.244.0.7   minikube   <none>           <none>
