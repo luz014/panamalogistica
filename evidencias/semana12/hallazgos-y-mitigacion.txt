@@ -1,0 +1,73 @@
+==========================================
+HALLAZGOS Y MITIGACION - SEMANA 12
+==========================================
+
+Imagen evaluada:
+ghcr.io/luz014/panamalogistica:v2.2
+
+Commit:
+aca2f4d52f617228830c53e7e07b4a10f338daf0
+
+Escaner:
+Trivy 0.77.0
+
+Resultado del escaneo:
+- Debian 13.8: 237 vulnerabilidades.
+- Severidad HIGH en Debian: 54.
+- Severidad CRITICAL en Debian: 0.
+- Paquetes Python: 0 vulnerabilidades detectadas.
+
+HALLAZGOS PRIORIZADOS:
+
+1. CVE-2026-76642
+   Componente: bsdutils
+   Severidad: HIGH
+   Version instalada: 1:2.41.5-0+deb13u1
+   Version corregida: No indicada por Trivy.
+   Decision: Pendiente de correccion del proveedor.
+
+2. CVE-2026-54369
+   Componente: libacl1
+   Severidad: HIGH
+   Version instalada: 2.3.2-2+b1
+   Version corregida: No indicada por Trivy.
+   Decision: Pendiente de correccion del proveedor.
+
+3. CVE-2025-69720
+   Componente: libncursesw6
+   Severidad: HIGH
+   Version instalada: 6.5+20250216-2
+   Version corregida: No indicada por Trivy.
+   Decision: Pendiente de correccion del proveedor.
+
+VERIFICACION DE ACTUALIZACIONES:
+
+Se consultaron las versiones instaladas y candidatas mediante
+apt-cache policy en un contenedor temporal python:3.11-slim.
+
+Los paquetes revisados (bsdutils, libacl1, libncursesw6,
+libsqlite3-0 y libmount1) no presentan una version candidata
+superior a la instalada.
+
+No se aplico una actualizacion que no estuviera disponible.
+
+MITIGACION Y SEGUIMIENTO:
+
+- Mantener la imagen con las dependencias Python actualizadas.
+- Mantener el escaneo de vulnerabilidades antes de publicar
+  nuevas versiones.
+- Revisar nuevas versiones de la imagen base Debian/Python.
+- No exponer innecesariamente los servicios del contenedor.
+- Volver a escanear cuando Debian publique actualizaciones.
+
+Responsable:
+Mantenimiento del proyecto PanamaLogistica.
+
+Proxima revision:
+2026-12-13.
+
+Estado:
+Hallazgos del sistema operativo pendientes de correccion
+por disponibilidad de actualizaciones del proveedor.
+Las vulnerabilidades Python identificadas inicialmente
+fueron eliminadas en la imagen v2.2.

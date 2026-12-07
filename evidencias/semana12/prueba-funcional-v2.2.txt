@@ -1,0 +1,34 @@
+==========================================
+PRUEBA FUNCIONAL KUBERNETES - V2.2
+==========================================
+Fecha: 2026-12-07T11:22:18-05:00
+Imagen: ghcr.io/luz014/panamalogistica:v2.2
+ID local: sha256:95defb71ccbea1fa10a5f27baf9f613fe1b40ef698dbb08c0283f9f8e3e0677f
+
+===== DEPLOYMENT V2.2 =====
+NAME                  READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                                SELECTOR
+panamalogistica-v22   2/2     2            2           3m5s   api          ghcr.io/luz014/panamalogistica:v2.2   app=panamalogistica-v22
+
+===== PODS V2.2 =====
+NAME                                   READY   STATUS    RESTARTS   AGE    IP           NODE       NOMINATED NODE   READINESS GATES
+panamalogistica-v22-756f975b5c-kwblt   1/1     Running   0          3m5s   10.244.0.8   minikube   <none>           <none>
+panamalogistica-v22-756f975b5c-qxw52   1/1     Running   0          3m5s   10.244.0.7   minikube   <none>           <none>
+
+===== SERVICE Y ENDPOINTS =====
+NAME                  TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+panamalogistica-v22   ClusterIP   10.101.7.182   <none>        80/TCP    3m6s
+NAME                  ENDPOINTS                         AGE
+panamalogistica-v22   10.244.0.7:8080,10.244.0.8:8080   3m6s
+
+===== PRUEBA HTTP =====
+GET /
+{"empresa":"PanamaLogistica","estado":"activo","version":"2.2"}
+HTTP: 200
+
+GET /health
+{"status":"ok"}
+HTTP: 200
+
+===== DEPLOYMENT ORIGINAL =====
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                                                                                                   SELECTOR
+panamalogistica   2/2     2            2           5d15h   api          ghcr.io/luz014/panamalogistica@sha256:dca1ffa789104668129f8dbbe84b2191c4321c699f8fc9d33dfa39e55a915d01   app=panamalogistica

@@ -1,0 +1,44 @@
+=== PROPUESTA DE ALERTA DE DISPONIBILIDAD ===
+
+Proyecto: PanamaLogistica
+Entorno: Kubernetes / Minikube
+Deployment: panamalogistica
+Namespace: default
+
+Nombre:
+Disponibilidad insuficiente de replicas.
+
+Condicion:
+Las replicas disponibles del Deployment son inferiores
+a las replicas deseadas.
+
+Duracion:
+La condicion debe mantenerse durante 2 minutos continuos.
+
+Nivel:
+Advertencia.
+
+Accion:
+1. Notificar al responsable de operaciones.
+2. Consultar el estado del Deployment.
+3. Identificar Pods que no esten Running y Ready.
+4. Revisar eventos del namespace.
+5. Consultar los logs de los Pods afectados.
+6. Comprobar el endpoint /health.
+
+Criterio de recuperacion:
+El Deployment vuelve a tener todas las replicas deseadas
+disponibles y el endpoint /health responde correctamente.
+
+Responsable:
+Equipo de operaciones.
+
+Estado:
+Propuesta de alerta. No se encuentra implementada
+ni configurada en el cluster de practicas.
+
+Justificacion:
+La eliminacion controlada de un Pod durante la semana 11
+demostro la utilidad de vigilar las replicas disponibles.
+Una reduccion sostenida puede advertir sobre problemas
+de disponibilidad antes de que afecten a los usuarios.

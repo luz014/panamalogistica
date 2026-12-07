@@ -8,7 +8,7 @@ def inicio():
     return jsonify(
         empresa="PanamaLogistica",
         estado="activo",
-        version="2.0"
+        version="2.2"
     )
 
 

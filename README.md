@@ -237,3 +237,146 @@ Incluyen:
 - Restauración final a dos réplicas.
 
 EOF
+
+## Semana 12 - Observabilidad y revisión defensiva de la imagen
+
+### 1. Observabilidad e incidente
+
+Se analizaron los registros del incidente controlado de la semana 11.
+
+Se documentaron dos observaciones anteriores al incidente:
+
+- 3 de diciembre de 2026, 21:10:24: tres réplicas Running y Ready, sin reinicios.
+- 3 de diciembre de 2026, 21:11:00: tres réplicas Running y Ready, sin reinicios.
+
+Después de eliminar intencionalmente un Pod, Kubernetes creó un reemplazo automáticamente. En la última observación registrada, el Deployment tenía nuevamente tres réplicas disponibles.
+
+El 6 de diciembre se verificaron los endpoints HTTP y se confirmó el funcionamiento de la aplicación.
+
+No se atribuyen las pruebas HTTP del 6 de diciembre al instante del incidente del 3 de diciembre.
+
+### 2. Alerta propuesta
+
+Se propuso una alerta de disponibilidad:
+
+- Condición: réplicas disponibles inferiores a las réplicas deseadas.
+- Duración: dos minutos consecutivos.
+- Nivel: advertencia.
+- Acción: notificar al equipo responsable e inspeccionar Deployment, Pods, eventos, registros y endpoint `/health`.
+- Recuperación: todas las réplicas disponibles y endpoint `/health` respondiendo correctamente.
+
+La alerta es una propuesta documentada, no una regla implementada en el clúster.
+
+### 3. Escaneo de seguridad con Trivy
+
+Se utilizó Trivy 0.77.0 para analizar la imagen del proyecto.
+
+Imagen inicial:
+
+```text
+ghcr.io/luz014/panamalogistica:v2.0
+```
+
+Se detectaron vulnerabilidades en componentes del sistema Debian y paquetes Python. Entre los componentes Python se identificaron Flask, pip, setuptools, wheel y dependencias relacionadas.
+
+Se actualizaron las dependencias y se construyó una imagen intermedia v2.1. Posteriormente se investigaron las dependencias empaquetadas y las herramientas de instalación que seguían presentes en la imagen.
+
+### 4. Mitigación y nueva imagen
+
+Se creó una imagen multi-stage para reducir los componentes innecesarios del entorno final.
+
+Imagen resultante:
+
+```text
+ghcr.io/luz014/panamalogistica:v2.2
+```
+
+Cambios principales:
+
+- Flask actualizado a 3.1.3.
+- Entorno virtual independiente para las dependencias de la aplicación.
+- Eliminación de pip, setuptools, wheel y ensurepip del entorno final.
+- Configuración de variables para evitar archivos bytecode y mantener los registros de salida.
+
+Resultado del escaneo de v2.2:
+
+- Debian 13.8: 237 vulnerabilidades.
+- Debian: 54 HIGH y 0 CRITICAL.
+- Paquetes Python: 0 vulnerabilidades detectadas.
+
+Se consultaron las versiones candidatas de paquetes Debian mediante apt-cache policy. Los paquetes revisados no tenían versiones candidatas superiores a las instaladas.
+
+Los hallazgos del sistema operativo quedaron documentados como pendientes de corrección por disponibilidad de actualizaciones del proveedor. Se estableció una revisión para el 13 de diciembre de 2026.
+
+### 5. Prueba funcional en Kubernetes
+
+Para conservar el Deployment original, se creó un Deployment independiente:
+
+```text
+panamalogistica-v22
+```
+
+Se configuraron dos réplicas con la imagen v2.2 y una prueba de disponibilidad mediante `/health`.
+
+Manifiestos:
+
+```text
+k8s/semana12/deployment-v2.2.yaml
+k8s/semana12/service-v2.2.yaml
+```
+
+Aplicación:
+
+```bash
+minikube image load ghcr.io/luz014/panamalogistica:v2.2
+kubectl apply -f k8s/semana12/
+kubectl rollout status deployment/panamalogistica-v22
+```
+
+Comprobación:
+
+```bash
+kubectl get deployment panamalogistica-v22
+kubectl get pods -l app=panamalogistica-v22
+kubectl get service panamalogistica-v22
+```
+
+Pruebas HTTP:
+
+```bash
+kubectl port-forward service/panamalogistica-v22 8083:80
+```
+
+En otra terminal:
+
+```bash
+curl http://localhost:8083/
+curl http://localhost:8083/health
+```
+
+Resultados obtenidos:
+
+- Deployment v2.2: 2/2 réplicas disponibles.
+- Pods: 2/2 Running y Ready.
+- Endpoint `/`: HTTP 200, versión 2.2.
+- Endpoint `/health`: HTTP 200.
+- Deployment original: conservado con dos réplicas y la imagen v2.0.
+
+### 6. Evidencias de la semana 12
+
+Los archivos se encuentran en:
+
+```text
+evidencias/semana12/
+```
+
+Incluyen:
+
+- observabilidad.txt
+- alerta-propuesta.txt
+- escaneo-inicial.txt
+- escaneo-v2.1.txt
+- escaneo-v2.2.txt
+- escaneo-v2.2.json
+- hallazgos-y-mitigacion.txt
+- prueba-funcional-v2.2.txt

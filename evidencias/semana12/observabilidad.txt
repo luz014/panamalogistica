@@ -1,0 +1,94 @@
+=== SEMANA 12: BITACORA DE OBSERVABILIDAD ===
+Proyecto: PanamaLogistica
+Entorno: Minikube / Kubernetes
+Namespace: default
+Deployment: panamalogistica
+Imagen: ghcr.io/luz014/panamalogistica:v2.0
+
+=== 1. OBSERVACIONES PREVIAS ===
+
+Momento 1:
+Fecha: 2026-12-03T21:10:24-05:00
+Pods disponibles: 3/3
+Estado: los tres Pods estaban Running y Ready.
+Reinicios: 0 en los tres Pods.
+
+Momento 2:
+Fecha: 2026-12-03T21:11:00-05:00
+Pods disponibles: 3/3
+Estado: los tres Pods continuaban Running y Ready.
+Reinicios: 0 en los tres Pods.
+
+Interpretacion:
+Entre ambas observaciones no se detectaron cambios en el
+estado de los Pods ni reinicios de contenedores.
+
+=== 2. INCIDENTE CONTROLADO ===
+
+Fecha: 2026-12-03
+Hora de eliminacion: 21:12:41 -05:00
+Pod eliminado: panamalogistica-575ff6b5f8-lgwnr
+Pod de reemplazo: panamalogistica-575ff6b5f8-4gszl
+
+Resultado:
+Kubernetes creo automaticamente un Pod de reemplazo.
+En la primera observacion del seguimiento, el Pod ya aparecia
+Running y Ready.
+
+Observacion final:
+Fecha: 2026-12-03T21:19:53-05:00
+Deployment: 3/3 replicas disponibles.
+
+Limitacion:
+No se registro el instante exacto en que el Pod de reemplazo
+alcanzo el estado Ready. Por tanto, no es posible calcular
+un tiempo exacto de recuperacion.
+
+=== 3. VERIFICACION FUNCIONAL POSTERIOR ===
+
+Fecha de las pruebas: 2026-12-06
+Hora aproximada de los archivos: 20:09 -05:00
+
+Endpoint principal:
+GET /
+Respuesta:
+{"empresa":"PanamaLogistica","estado":"activo","version":"2.0"}
+
+Endpoint de salud:
+GET /health
+Respuesta:
+{"status":"ok"}
+
+Interpretacion:
+Ambos endpoints respondieron correctamente despues de
+reiniciar Minikube y recuperar la disponibilidad del cluster.
+
+Importante:
+Estas pruebas corresponden a la verificacion posterior
+del 6 de diciembre, no al instante inmediato del incidente
+del 3 de diciembre.
+
+=== 4. ESTADO FINAL ===
+
+Fecha: 2026-12-06T20:32:24-05:00
+Deployment: 2/2 replicas disponibles.
+Pods: 2/2 Running y Ready.
+Reinicios registrados: 1 por cada Pod.
+
+Resultado:
+La aplicacion quedo operativa y el Deployment fue restaurado
+a su configuracion original de dos replicas.
+
+=== 5. CONCLUSION ===
+
+Las observaciones muestran que Kubernetes mantuvo la
+configuracion deseada de tres replicas despues de la
+eliminacion controlada de un Pod, mediante la creacion
+automatica de un reemplazo.
+
+La verificacion posterior confirmo que los endpoints
+principales y de salud respondian correctamente.
+
+Se recomienda complementar la observacion manual con
+una alerta que detecte la reduccion sostenida de replicas
+disponibles y facilite la deteccion temprana de incidentes.
