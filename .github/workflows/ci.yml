@@ -54,7 +54,7 @@ jobs:
         with:
           images: ghcr.io/luz014/panamalogistica
           tags: |
-            type=raw,value=v2.0
+            type=raw,value=v2.2
             type=sha,prefix=sha-
 
       - name: Construir y publicar imagen
