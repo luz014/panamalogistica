@@ -17,7 +17,7 @@ spec:
       containers:
         - name: api
           image: ghcr.io/luz014/panamalogistica:v2.2
-          imagePullPolicy: Never
+          imagePullPolicy: Always
           ports:
             - containerPort: 8080
           readinessProbe:

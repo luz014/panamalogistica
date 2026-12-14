@@ -273,7 +273,7 @@ Se utilizó Trivy 0.77.0 para analizar la imagen del proyecto.
 
 Imagen inicial:
 
-```text
+```
 ghcr.io/luz014/panamalogistica:v2.0
 ```
 
@@ -287,7 +287,7 @@ Se creó una imagen multi-stage para reducir los componentes innecesarios del en
 
 Imagen resultante:
 
-```text
+```
 ghcr.io/luz014/panamalogistica:v2.2
 ```
 
@@ -380,3 +380,31 @@ Incluyen:
 - escaneo-v2.2.json
 - hallazgos-y-mitigacion.txt
 - prueba-funcional-v2.2.txt
+
+### 7. Despliegue automatizado con Ansible
+
+**Requisitos:**
+- Ansible Core 2.20 o superior.
+- Colección kubernetes.core.
+- Python Kubernetes.
+- Minikube activo y accesible.
+
+**Instalación:**
+
+```bash
+ansible-galaxy collection install kubernetes.core
+```
+
+Conexión con Kubernetes:
+
+kubectl port-forward service/panamalogistica-v22 8083:80
+
+Ejecutar despliegue (en otra terminal):
+ansible-playbook ansible/deploy.yml
+
+
+Resultado esperado:
+- 2 réplicas disponibles.
+- HTTP 200 en /health.
+- 6 tareas correctas.
+- 0 tareas fallidas.

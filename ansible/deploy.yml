@@ -1,0 +1,58 @@
+---
+- name: Despliegue automatizado de PanamaLogistica
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    k8s_context: minikube
+    k8s_namespace: default
+    expected_replicas: 2
+    test_url: "http://127.0.0.1:8083/health"
+
+  tasks:
+    - name: Aplicar Deployment
+      kubernetes.core.k8s:
+        context: "{{ k8s_context }}"
+        namespace: "{{ k8s_namespace }}"
+        src: "{{ playbook_dir }}/../k8s/semana12/deployment-v2.2.yaml"
+        state: present
+        wait: true
+        wait_condition:
+          type: Available
+          status: "True"
+        wait_timeout: 120
+
+    - name: Aplicar Service
+      kubernetes.core.k8s:
+        context: "{{ k8s_context }}"
+        namespace: "{{ k8s_namespace }}"
+        src: "{{ playbook_dir }}/../k8s/semana12/service-v2.2.yaml"
+        state: present
+
+    - name: Consultar Deployment
+      kubernetes.core.k8s_info:
+        context: "{{ k8s_context }}"
+        namespace: "{{ k8s_namespace }}"
+        kind: Deployment
+        name: panamalogistica-v22
+      register: deployment_info
+
+    - name: Comprobar réplicas disponibles
+      ansible.builtin.assert:
+        that:
+          - (deployment_info.resources[0].status.availableReplicas | default(0) | int) == expected_replicas
+        fail_msg: "No están disponibles todas las réplicas."
+        success_msg: "Las dos réplicas están disponibles."
+
+    - name: Comprobar respuesta HTTP
+      ansible.builtin.uri:
+        url: "{{ test_url }}"
+        method: GET
+        status_code: 200
+        return_content: true
+      register: health_result
+
+    - name: Mostrar resultado
+      ansible.builtin.debug:
+        msg: "Despliegue verificado. HTTP {{ health_result.status }}"

@@ -1,0 +1,29 @@
+
+PLAY [Despliegue automatizado de PanamaLogistica] ******************************
+
+TASK [Aplicar Deployment] ******************************************************
+ok: [localhost]
+
+TASK [Aplicar Service] *********************************************************
+ok: [localhost]
+
+TASK [Consultar Deployment] ****************************************************
+ok: [localhost]
+
+TASK [Comprobar réplicas disponibles] ******************************************
+ok: [localhost] => {
+    "changed": false,
+    "msg": "Las dos réplicas están disponibles."
+}
+
+TASK [Comprobar respuesta HTTP] ************************************************
+ok: [localhost]
+
+TASK [Mostrar resultado] *******************************************************
+ok: [localhost] => {
+    "msg": "Despliegue verificado. HTTP 200"
+}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
