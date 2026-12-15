@@ -1,5 +1,3 @@
-
-cat > README.md <<'EOF'
 # PanamaLogistica
 
 API REST desarrollada con Flask para el proyecto PanamaLogistica. Este proyecto utiliza Docker, GitHub Actions y Kubernetes para automatizar pruebas, construcción y despliegue.
@@ -408,3 +406,140 @@ Resultado esperado:
 - HTTP 200 en /health.
 - 6 tareas correctas.
 - 0 tareas fallidas.
+
+## 8. Instalación y despliegue desde cero en otra computadora
+
+Esta guía permite preparar una computadora nueva y desplegar PanamaLogistica sin depender del entorno de desarrollo original.
+
+### 1. Requisitos
+
+- Git.
+- Docker Engine o Docker Desktop.
+- Minikube.
+- kubectl.
+- Python 3 y pip.
+- Ansible Core.
+- Conexión a Internet.
+- Al menos 8 GB de RAM recomendados y virtualización habilitada cuando sea necesaria.
+
+**Guías oficiales de instalación:**
+
+- Git: https://git-scm.com/downloads
+- Docker: https://docs.docker.com/get-started/get-docker/
+- Minikube: https://minikube.sigs.k8s.io/docs/start/
+- kubectl: https://kubernetes.io/docs/tasks/tools/
+- Python: https://www.python.org/downloads/
+- Ansible: https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html
+
+**Windows:** se recomienda utilizar WSL2 con una distribución Linux, como Ubuntu, y Docker Desktop con integración WSL2. Ansible se ejecuta desde Linux o macOS, no como controlador nativo de Windows.
+
+### 2. Descargar el proyecto
+
+Clonar el repositorio:
+
+```bash
+git clone https://github.com/luz014/panamalogistica.git
+cd panamalogistica
+```
+
+### 3. Preparar Ansible
+
+Crear un entorno virtual de Python:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Instalar Ansible y el cliente de Kubernetes:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install ansible-core kubernetes
+```
+
+Instalar la colección necesaria:
+
+```bash
+ansible-galaxy collection install kubernetes.core
+```
+
+### 4. Iniciar Kubernetes
+
+Comprobar que Docker esté funcionando e iniciar Minikube:
+
+```bash
+minikube start --driver=docker
+```
+
+Verificar el clúster:
+
+```bash
+kubectl get nodes
+```
+
+### 5. Comprobar el acceso a la imagen
+
+La imagen utilizada por el proyecto está publicada en GitHub Container Registry:
+
+```text
+ghcr.io/luz014/panamalogistica:v2.2
+```
+
+Comprobar que se puede descargar:
+
+```bash
+docker pull ghcr.io/luz014/panamalogistica:v2.2
+```
+
+El paquete de GHCR debe ser público para permitir la descarga sin autenticación.
+
+### 6. Ejecutar el despliegue automatizado
+
+En una primera terminal, iniciar el acceso al servicio:
+
+```bash
+kubectl port-forward service/panamalogistica-v22 8083:80
+```
+
+Mantener el comando ejecutándose.
+
+En una segunda terminal, activar el entorno virtual, entrar al directorio del proyecto y ejecutar:
+
+```bash
+ansible-playbook ansible/deploy.yml
+```
+
+El playbook aplica los manifiestos de Kubernetes y comprueba que existan dos réplicas disponibles y que la aplicación responda correctamente.
+
+### 7. Verificar el resultado
+
+Consultar el estado de los recursos:
+
+```bash
+kubectl get deployments
+kubectl get pods
+```
+
+Comprobar la respuesta de la aplicación:
+
+```bash
+curl http://127.0.0.1:8083/health
+```
+
+Respuesta esperada:
+
+```json
+{"status":"ok"}
+```
+
+### 8. Resultado esperado
+
+- Imagen v2.2 descargada desde GHCR.
+- Clúster Minikube funcionando.
+- Deployment con dos réplicas disponibles.
+- Pods en estado Running y Ready.
+- Endpoint `/health` respondiendo correctamente.
+- Playbook de Ansible ejecutado sin tareas fallidas.
+
+Con estos pasos, PanamaLogistica puede prepararse y desplegarse en otra computadora compatible sin depender de la máquina donde se desarrolló originalmente.
